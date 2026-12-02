@@ -23,13 +23,12 @@ static const MorseLookup morsetable[] = {
 #define MORSE_TABLE_SIZE (sizeof(morsetable) / sizeof(morsetable[0]))
 
 // display_morse takes a pointer to morse string and the string size as arguments
-// Decodes the string as latin alphabet and writes it to OLED
+// Translates the string to latin alphabet and writes it to OLED
 void display_morse(char * line, int size) {
-    clear_display(); // Clears previous message from the screen
-    char buf[20] = ""; // String buffer for writing text to OLED
+    char buf[16] = ""; // String buffer for writing text to OLED
     size_t pos = 0; // Current index of buf
     char temp[size]; // Local copy of line
-    strcpy(temp, line); // Copy contents of line to temp (including the null terminator of course)
+    strcpy(temp, line); // Copy contents of line to temp
     char *ptr = temp; // Pointer to temp (for the use of strsep())
     char *tok; // Token extracted from strsep()
 
@@ -40,10 +39,10 @@ void display_morse(char * line, int size) {
         for (size_t i = 0; i < MORSE_TABLE_SIZE; i++) {
             if (strcmp(tok, morsetable[i].morse) == 0) { // strcmp() returns 0 if the arguments match
                 buf[pos++] = morsetable[i].letter;
-                break;
+                break; // Stop iterating when match is found
             }
         }
     }
-    buf[pos] = '\0'; // Loops until last index of buf is achieved and terminates the latin letter string
+    buf[pos] = '\0'; // Terminate string
     write_text(buf); // Writes to OLED
 }
